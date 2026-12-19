@@ -1,0 +1,11 @@
+---
+interface Props { facts: [string, string, string][] }
+const { facts } = Astro.props;
+---
+<ul>{facts.map(([n, unit, label]) => <li><b>{n}<i>{unit}</i></b><span>{label}</span></li>)}</ul>
+<style>
+  ul { display: flex; gap: 26px; }
+  b { display: block; font-size: var(--n, 38px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+  i { margin-left: 3px; font-size: 16px; font-style: normal; letter-spacing: 0; }
+  span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--mute); }
+</style>

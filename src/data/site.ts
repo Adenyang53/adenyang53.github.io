@@ -1,0 +1,104 @@
+// 全站內容都在這裡。只寫履歷或專案文件查得到的事；團隊成果要標明「團隊專案」。
+export const owner = {
+  name: '楊禮瑄',
+  intro: '目前就讀於臺科大資管系二年級，曾帶隊參加臺北市青年局公共政策創意提案競賽，闖進 15 強決賽，也和隊友拿下可信 AI 黑客松特別獎。擅長溝通協調、跨部門合作與專案管理。',
+};
+
+// 內頁的內容區塊，對應模板的四種模組
+export type Block =
+  | { type: 'image'; src: string; alt: string; caption: string }
+  | { type: 'two'; images: { src: string; alt: string }[] }
+  | { type: 'video'; src: string; poster: string; caption: string; ratio?: string; tall?: boolean };
+
+export type Work = {
+  title: string; group: string; tag?: string;
+  event?: string; // 競賽名稱
+  homeFacts?: [string, string, string][]; // 首頁只放這些數字，沒填就放全部 facts
+  headline: string; facts: [string, string, string][]; cover: string; coverAlt: string;
+  overview: [string, string][]; // [小標, 內容]
+  links?: { href: string; label: string }[];
+  noCover?: boolean; // 內頁不重複放封面
+  content: Block[];
+};
+
+export const works: Record<string, Work> = {
+  mindwork: {
+    title: 'MindWork', group: '競賽經驗', tag: '團隊專案', headline: '從 292 份問卷，做出學生心理支持與經驗交流平台',
+    event: '2026 臺北市青年局公共政策創意提案競賽', homeFacts: [['15', '強', '131 組中入選決賽']],
+    facts: [['292', '份', '問卷回收'], ['15', '強', '131 組中入選決賽']],
+    cover: '/img/cover-mindwork-home.jpg', coverAlt: 'MindWork 平台首頁，標題是「對未來的焦慮，先說得出來，再找得到路。」',
+    overview: [
+      ['我的角色', '擔任隊長，負責專案管理，三人團隊參加 2026 臺北市政府青年局公共政策創意提案競賽。'],
+      ['發現', '292 份問卷裡，近九成學生看到同儕的成果會影響情緒，六成選擇自己消化。'],
+      ['做法', '設計一個匿名平台：學生先做 1 分鐘小芽測驗，再記錄當天心情；有煩惱就匿名提問，由有經驗的學長姐分享。'],
+      ['成果', '從 131 組中入選 15 強決賽，並做出可以操作的展示版網站。'],
+    ],
+    links: [{ href: 'https://youth.gov.taipei/announcement/latest-announcement/2101c71e-df0a-450c-87b2-93342e4734ee', label: '青年局公告：決賽入圍名單' }, { href: 'https://mindwork-wine.vercel.app', label: '打開展示版網站' }],
+    content: [
+      { type: 'image', src: '/img/mindwork-team-photo.jpg', alt: 'MindWork 三人團隊在公共政策創意提案競賽背板前合照', caption: '決賽當天，MindWork 團隊合照' },
+      { type: 'video', src: '/video/mindwork-journey.mp4', poster: '/img/mw-final.jpg', caption: '參賽紀錄，2 分 30 秒' },
+      { type: 'image', src: '/img/mw-flow-5.jpg', alt: '使用流程：小芽測驗、記錄心情、說出煩惱、匿名提問、找到方向', caption: '平台使用流程' },
+    ],
+  },
+  trustai: {
+    title: '可信 AI 政府服務代理', group: '競賽經驗', tag: '守天使團隊', headline: '讓 AI 代辦學貸申請，但不替你做決定',
+    event: '2026 可信 AI 黑客松', homeFacts: [['特別獎', '', '團隊獲獎']],
+    facts: [['特別獎', '', '2026 可信 AI 黑客松'], ['5', '層', '驗證機制']],
+    cover: '/img/cover-trustai-home.jpg', coverAlt: '可信 AI 政府服務代理平台首頁，個人代理向使用者打招呼',
+    overview: [
+      ['我的角色', '負責 Demo Day 的上台簡報，用 5 分鐘講完題目切入點、系統架構、信任設計和 Demo 影片。'],
+      ['問題', '申請學貸要在學校、銀行和政府機關間來回跑。'],
+      ['做法', '個人 AI 代理替學生整理需求、取得授權，再和政府端的代理溝通。AI 只協助辦理，資格由規則判定，每一步都留下紀錄。原型使用模擬資料，沒有串接真實的政府系統。'],
+      ['成果', '隊伍「守天使」獲得 2026 可信 AI 黑客松特別獎，作品收錄在《可信 AI 經濟政策白皮書》第四章與附錄 E。'],
+    ],
+    links: [{ href: 'https://hackathon.chain.tw/#results', label: '黑客松官網：得獎名單' }, { href: 'https://doi.org/10.5281/zenodo.25193377', label: '查看白皮書' }],
+    content: [
+      { type: 'image', src: '/img/trustai-team-photo.jpg', alt: '守天使團隊三人拿著特別獎獎牌合照', caption: '守天使團隊獲得特別獎' },
+      { type: 'video', src: '/video/trustai.mp4', poster: '/img/trustai-poster.jpg', ratio: '1870 / 912', caption: '原型操作，38 秒' },
+      { type: 'image', src: '/img/trustai-solution.jpg', alt: '個人代理與政府代理的協作流程', caption: '個人代理和政府代理怎麼分工' },
+    ],
+  },
+  logitech: {
+    title: '羅技鍵盤開箱', group: '敦煌校園大使', headline: '想用機械鍵盤，又怕吵到別人？',
+    facts: [['1,817', '次', 'IG 瀏覽'], ['47', '個', '按讚']],
+    cover: '/img/cover-logitech-unbox.jpg', coverAlt: '楊禮瑄手捧剛開箱的羅技 ALTO KEYS K98M 鍵盤，旁邊是鍵盤背光近照',
+    overview: [
+      ['我的角色', '敦煌校園大使，負責影片提案、拍攝和發佈。'],
+      ['成果', '72 秒的影片累積 1,817 次瀏覽，約是我 IG 粉絲數（343 人）的 5 倍。數據截至 2026 年 12 月。'],
+    ],
+    links: [{ href: 'https://www.instagram.com/adenn_0411/reel/DdoJ1lASZMb/', label: '在 Instagram 看影片' }],
+    content: [
+      { type: 'video', src: '/video/logitech.mp4', poster: '/img/logi-poster.jpg', tall: true, caption: 'ALTO KEYS K98M 開箱影片，72 秒' },
+    ],
+  },
+  mytb: {
+    title: 'MyTB 購書專案', group: '敦煌校園大使', headline: '把繁瑣的購書流程，拆成照著做的圖卡',
+    facts: [['1,489', '次', 'IG 瀏覽'], ['28', '個', '按讚']],
+    cover: '/img/cover-mytb-post.jpg', coverAlt: '三張 MyTB 購書圖卡並排',
+    overview: [
+      ['我的角色', '敦煌校園大使，負責圖卡製作和貼文文案。'],
+      ['問題', '優惠碼要先換成紅利金才能折抵，第一次買的人容易卡住。'],
+      ['做法', '把購書流程拆成 10 步、做成 8 頁圖卡，每一步都配上官網截圖和標示。'],
+      ['成果', '貼文與敦煌校園官方帳號共同發佈，累積 1,489 次瀏覽，約是我 IG 粉絲數（343 人）的 4 倍。數據截至 2026 年 12 月。'],
+    ],
+    links: [{ href: 'https://www.instagram.com/adenn_0411/p/Dc00KuVFEee/', label: '在 Instagram 看貼文' }],
+    noCover: true,
+    content: [
+      ...[1, 3, 5, 7].map((n): Block => ({ type: 'two', images: [n, n + 1].map((i) => ({ src: `/img/mytb-post-${i}.jpg`, alt: `圖卡第 ${i} 頁` })) })),
+    ],
+  },
+};
+
+// 首頁左欄的經歷與學歷
+export const about = {
+  jobs: [
+    { time: '2026.3 – 至今', org: 'XREX 鏈科', role: 'Operation Intern' },
+    { time: '2026.8 – 至今', org: '敦煌書局', role: '校園大使' },
+    { time: '2025.6 – 2026.3', org: '言亭國際法律事務所', role: '行政實習生' },
+    { time: '2019.3 – 2024.5', org: '中華民國陸軍', role: '財務會計' },
+  ],
+  schools: [
+    { time: '2026.9 入學', org: '國立臺灣科技大學', role: '資訊管理系' },
+    { time: '2025.9 – 2026.6', org: '國立臺北大學', role: '經濟學系進修部' },
+  ],
+};

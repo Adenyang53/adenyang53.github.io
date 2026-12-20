@@ -24,7 +24,7 @@ const next = ids[(ids.indexOf(id!) + 1) % ids.length];
         b.type === 'two' ? <div class="two">{b.images.map((m) => <button class="zoom"><img class="shot" src={m.src} alt={m.alt} loading="lazy" /></button>)}</div>
         : b.type === 'survey' ? <Survey title={b.title} note={b.note} questions={b.questions} />
         : b.type === 'image' ? <figure><button class="zoom"><img class="shot" src={b.src} alt={b.alt} loading="lazy" /></button><figcaption>{b.caption}</figcaption></figure>
-        : <figure class:list={{ tall: b.tall }}><video class="shot" style={b.ratio && `--r: ${b.ratio}`} src={b.src} poster={b.poster} aria-label={b.caption} controls playsinline preload="none"></video><figcaption>{b.caption}</figcaption></figure>
+        : <figure class:list={{ tall: b.tall }}><video class="shot" style={b.ratio && `--r: ${b.ratio}`} src={b.src} poster={b.poster} aria-label={b.caption} controls controlslist="nodownload" playsinline preload="none"></video><figcaption>{b.caption}</figcaption></figure>
       )}
       <a class="next" href={`/work/${next}/`}>
         <img src={works[next].cover} alt="" loading="lazy" />
@@ -44,6 +44,8 @@ const next = ids[(ids.indexOf(id!) + 1) % ids.length];
     box.showModal();
   }));
   box.addEventListener('click', () => box.close());
+  // 影片不提供下載：播放器選單拿掉下載，右鍵選單也關掉（擋不了懂技術的人）
+  document.querySelectorAll('video').forEach((v) => v.addEventListener('contextmenu', (e) => e.preventDefault()));
 </script>
 <style>
   button { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; }

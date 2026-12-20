@@ -1,0 +1,31 @@
+---
+// 問卷長條圖：直接用文字和長條畫，手機上字也看得清楚。強調的一項用深綠
+interface Props { title: string; note: string; questions: { q: string; rows: [string, number, boolean?][] }[] }
+const { title, note, questions } = Astro.props;
+---
+<section>
+  <h2>{title}</h2>
+  {questions.map(({ q, rows }) => (
+    <div class="q">
+      <h3>{q}</h3>
+      <ul>{rows.map(([label, pct, key]) => (
+        <li class:list={{ key }}><span>{label}</span><i aria-hidden="true"><b style={`width: ${pct}%`}></b></i><em>{pct.toFixed(1)}%</em></li>
+      ))}</ul>
+    </div>
+  ))}
+  <p>{note}</p>
+</section>
+<style>
+  section { padding: 22px 24px 18px; border: 1px solid var(--line); border-radius: 10px; }
+  h2 { font-size: 18px; line-height: 1.5; font-weight: 700; }
+  .q { margin-top: 18px; }
+  h3 { margin-bottom: 6px; font-size: 15px; font-weight: 700; }
+  li { display: grid; grid-template-columns: 112px minmax(0, 1fr) 52px; gap: 10px; align-items: center; font-size: 15px; line-height: 1.9; }
+  i { display: block; height: 14px; border-left: 1px solid #a9b0b6; }
+  b { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #b7c3bd; }
+  em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+  .key span, .key em { font-weight: 700; }
+  .key b { background: #26805c; }
+  p { margin-top: 16px; font-size: 14px; color: var(--mute); }
+  @media (max-width: 480px) { section { padding: 18px 16px 14px; } }
+</style>

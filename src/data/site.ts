@@ -7,6 +7,7 @@ export const owner = {
 // 內頁的內容區塊，對應模板的四種模組
 export type Block =
   | { type: 'image'; src: string; alt: string; caption: string }
+  | { type: 'survey'; title: string; note: string; questions: { q: string; rows: [string, number, boolean?][] }[] } // true＝強調這一項
   | { type: 'two'; images: { src: string; alt: string }[] }
   | { type: 'video'; src: string; poster: string; caption: string; ratio?: string; tall?: boolean };
 
@@ -29,13 +30,18 @@ export const works: Record<string, Work> = {
     cover: '/img/cover-mindwork-home.jpg', coverAlt: 'MindWork 平台首頁，標題是「對未來的焦慮，先說得出來，再找得到路。」',
     overview: [
       ['我的角色', '擔任隊長，負責專案管理，三人團隊參加 2026 臺北市政府青年局公共政策創意提案競賽。'],
-      ['發現', '292 份問卷裡，近九成學生看到同儕的成果會影響情緒，六成選擇自己消化。'],
+      ['發現', '292 份問卷裡，近七成學生遇到壓力時選擇自己消化，只有 6.8% 會尋求專業協助；他們最需要的是有人陪伴、傾聽。'],
       ['做法', '設計一個匿名平台：學生先做 1 分鐘小芽測驗，再記錄當天心情；有煩惱就匿名提問，由有經驗的學長姐分享。'],
       ['成果', '從 131 組中入選 15 強決賽，並做出可以操作的展示版網站。'],
     ],
     links: [{ href: 'https://youth.gov.taipei/announcement/latest-announcement/2101c71e-df0a-450c-87b2-93342e4734ee', label: '青年局公告：決賽入圍名單' }, { href: 'https://mindwork-wine.vercel.app', label: '打開展示版網站' }],
     content: [
       { type: 'image', src: '/img/mindwork-team-photo.jpg', alt: 'MindWork 三人團隊在公共政策創意提案競賽背板前合照', caption: '決賽當天，MindWork 團隊合照' },
+      { type: 'survey', title: '我們問了 292 位大學生', note: '《大學生生活與心理壓力調查》，292 份有效問卷、117 則開放式回饋。三題皆可複選，這裡節錄部分選項。', questions: [
+        { q: '最近一年，因為什麼感到壓力？', rows: [['課業／GPA', 69.2, true], ['人際／交友', 49.7], ['對未來迷惘', 45.9], ['履歷／能力不足', 38.7]] },
+        { q: '遇到壓力或低落時，通常怎麼做？', rows: [['自己消化', 68.8, true], ['找朋友／同學', 45.2], ['找家人', 27.4], ['尋求專業協助', 6.8]] },
+        { q: '目前最需要哪一種支持？', rows: [['情緒陪伴／傾聽', 46.6, true], ['人際／感情支持', 37.0], ['課業／學習', 32.2], ['認識朋友／互助', 24.3]] },
+      ] },
       { type: 'video', src: '/video/mindwork-journey.mp4', poster: '/img/mw-final.jpg', caption: '參賽紀錄，2 分 30 秒' },
       { type: 'image', src: '/img/mw-flow-5.jpg', alt: '使用流程：小芽測驗、記錄心情、說出煩惱、匿名提問、找到方向', caption: '平台使用流程' },
     ],

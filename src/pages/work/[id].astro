@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Facts from '../../components/Facts.astro';
+import Survey from '../../components/Survey.astro';
 import { works } from '../../data/site';
 export const getStaticPaths = () => Object.keys(works).map((id) => ({ params: { id } }));
 const { id } = Astro.params;
@@ -21,6 +22,7 @@ const next = ids[(ids.indexOf(id!) + 1) % ids.length];
       {!w.noCover && <button class="zoom"><img class="shot" src={w.cover} alt={w.coverAlt} width="2400" height="1350" /></button>}
       {w.content.map((b) =>
         b.type === 'two' ? <div class="two">{b.images.map((m) => <button class="zoom"><img class="shot" src={m.src} alt={m.alt} loading="lazy" /></button>)}</div>
+        : b.type === 'survey' ? <Survey title={b.title} note={b.note} questions={b.questions} />
         : b.type === 'image' ? <figure><button class="zoom"><img class="shot" src={b.src} alt={b.alt} loading="lazy" /></button><figcaption>{b.caption}</figcaption></figure>
         : <figure class:list={{ tall: b.tall }}><video class="shot" style={b.ratio && `--r: ${b.ratio}`} src={b.src} poster={b.poster} aria-label={b.caption} controls playsinline preload="none"></video><figcaption>{b.caption}</figcaption></figure>
       )}

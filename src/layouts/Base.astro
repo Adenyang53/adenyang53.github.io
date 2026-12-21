@@ -19,7 +19,7 @@ const onHome = Astro.url.pathname === '/';
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" />
     <title>{full}</title>
   </head>
-  <body>
+  <body class:list={{ home: onHome }}>
     <header>
       <a class="name" href="/">{owner.name}</a>
       {!onHome && <nav><a href="/">← 全部作品</a></nav>}
@@ -31,6 +31,8 @@ const onHome = Astro.url.pathname === '/';
   :root { --ink: #1b1d1f; --mute: #62676d; --line: #dcdfe2; --side: 340px; --pad: 18px; --wide: 1060px; }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  /* 首頁撐寬，螢幕兩邊不留大片空白；專案頁維持原寬度 */
+  .home { --wide: 1360px; }
   body { margin: 0; background: #fff; color: var(--ink); font-family: 'Noto Sans TC', 'PingFang TC', sans-serif; font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
   h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; font-weight: 400; }
   ul, ol { list-style: none; }

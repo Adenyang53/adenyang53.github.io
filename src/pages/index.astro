@@ -62,7 +62,7 @@ const groups = [...new Set(list.map(([, w]) => w.group))].map((t) => [t, list.fi
   .row article { scroll-snap-align: start; }
   .cover { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
   .cap { display: grid; gap: 12px; margin-top: 12px; }
-  .event { margin-bottom: 2px; font-size: 16px; font-weight: 700; }
+  .event { margin-bottom: 2px; font-size: 16px; font-weight: 700; text-wrap: balance; }
   .tag { font-size: 14px; color: var(--mute); }
   h3 { margin-top: 2px; font-size: 22px; line-height: 1.4; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
   article a:hover h3 { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
@@ -74,5 +74,7 @@ const groups = [...new Set(list.map(([, w]) => w.group))].map((t) => [t, list.fi
     .cap { --n: 26px; gap: 10px; }
     h3 { font-size: 18px; }
   }
+  /* 夠寬的螢幕排三欄，競賽經驗三件剛好一排 */
+  @media (min-width: 1280px) { .row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; } }
   @media (min-width: 1000px) { .bio { gap: 20px; margin-top: 20px; } .stream { gap: 56px; margin-top: 0; } .group { gap: 22px; } }
 </style>

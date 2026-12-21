@@ -64,6 +64,25 @@ export const works: Record<string, Work> = {
       { type: 'image', src: '/img/trustai-solution.jpg', alt: '個人代理與政府代理的協作流程', caption: '個人代理和政府代理怎麼分工' },
     ],
   },
+  ais3: {
+    title: '待查清單系統', group: '競賽經驗', tag: '「這組隊名有8個字」團隊', headline: '清冊沒列到的設備，從採購紀錄找出來',
+    event: '2026 AIS3 資安專題黑客松', homeFacts: [['決賽', '', '入選決賽隊伍']],
+    facts: [['決賽', '', '2026 AIS3 資安專題黑客松']],
+    cover: '/img/cover-ais3.jpg', coverAlt: '影片封面：清冊沒列到的設備，採購紀錄找得到；公開採購紀錄轉成機關待查清單',
+    noCover: true,
+    overview: [
+      ['我的角色', '負責初賽展示影片的腳本撰寫、影片製作與剪輯。'],
+      ['題目', '用公開的政府採購紀錄，找出機關可能在用、但資產清冊沒列到的設備，再比對國內外漏洞，排出先查的順序。結果只代表潛在曝險，要由機關確認。'],
+      ['成果', '入選 2026 AIS3 資安專題黑客松決賽（共 11 隊），決賽於 2027 年 1 月 9 日舉行。'],
+    ],
+    links: [{ href: 'https://ais3.org/hackathon/2026/registration.html', label: '官方公告：決賽名單' }],
+    content: [
+      { type: 'video', src: '/video/ais3.mp4', poster: '/img/cover-ais3.jpg', caption: '初賽展示影片，5 分鐘（旁白使用 AI 語音）' },
+      { type: 'image', src: '/img/ais3-cve.jpg', alt: '長條圖：新增漏洞編號從 2022 年 14,458 個增加到 2026 年（至 10/31）46,727 個，3.2 倍', caption: '新增漏洞越來越多：2026 年是 2022 年的 3.2 倍' },
+      { type: 'image', src: '/img/ais3-names.jpg', alt: '已決標 52,446 件標案中，從案名看得出產品的只有 1,626 件，3.1%', caption: '公開資料的限制：從案名看得出產品的標案只有 3.1%' },
+      { type: 'image', src: '/img/ais3-cards.jpg', alt: '名額吃緊的 15 個機關共 6 張國內漏洞待查卡；只看國際訊號會刷掉 4 張，國內外分開排 6 張全部保住', caption: '初步結果：國內外漏洞分開排序，6 張國內待查卡全部保住' },
+    ],
+  },
   logitech: {
     title: '羅技鍵盤開箱', group: '敦煌校園大使', headline: '想用機械鍵盤，又怕吵到別人？',
     facts: [['1,817', '次', 'IG 瀏覽'], ['47', '個', '按讚']],

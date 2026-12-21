@@ -77,6 +77,8 @@ const next = ids[(ids.indexOf(id!) + 1) % ids.length];
   /* 內頁以文字為主，圖片欄固定 580px，不隨螢幕放大 */
   @media (min-width: 1000px) {
     .work { grid-template-columns: minmax(0, 1fr) 580px; gap: 64px; }
+    /* 左欄直接避開上方固定的名字列；內容短的頁面也不會疊在一起 */
+    .work .side { margin-top: 76px; }
     .stream { gap: 16px; margin-top: 0; }
     .two { gap: 16px; }
   }

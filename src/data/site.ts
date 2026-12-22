@@ -120,7 +120,7 @@ export const about = {
   jobs: [
     { time: '2026.3 – 至今', org: 'XREX 鏈科', role: 'Operation Intern' },
     { time: '2026.8 – 至今', org: '敦煌書局', role: '校園大使' },
-    { time: '2025.6 – 2026.3', org: '言亭國際法律事務所', role: '行政實習生' },
+    { time: '2025.6 – 2026.3', org: '言亭國際法律事務所（仙塔律師）', role: '行政實習生' },
     { time: '2019.3 – 2024.5', org: '中華民國陸軍', role: '財務會計' },
   ],
   schools: [

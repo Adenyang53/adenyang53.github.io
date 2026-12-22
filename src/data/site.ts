@@ -37,7 +37,7 @@ export const works: Record<string, Work> = {
     links: [{ href: 'https://youth.gov.taipei/announcement/latest-announcement/2101c71e-df0a-450c-87b2-93342e4734ee', label: '青年局公告：決賽入圍名單' }, { href: 'https://mindwork-wine.vercel.app', label: '打開展示版網站' }],
     content: [
       { type: 'image', src: '/img/mindwork-team-photo.jpg', alt: 'MindWork 三人團隊在公共政策創意提案競賽背板前合照', caption: '決賽當天，MindWork 團隊合照' },
-      { type: 'survey', title: '我們問了 292 位大學生', note: '《大學生生活與心理壓力調查》，292 份有效問卷、117 則開放式回饋。三題皆可複選，這裡節錄部分選項。', questions: [
+      { type: 'survey', title: '我們問了 292 位大學生', note: '《大學生生活與心理壓力調查》，292 份有效問卷、117 則開放式回饋。三題皆可複選，這裡節錄部分選項。結果只反映填答者，不代表所有大學生。', questions: [
         { q: '最近一年，因為什麼感到壓力？', rows: [['課業／GPA', 69.2, true], ['人際／交友', 49.7], ['對未來迷惘', 45.9], ['履歷／能力不足', 38.7]] },
         { q: '遇到壓力或低落時，通常怎麼做？', rows: [['自己消化', 68.8, true], ['找朋友／同學', 45.2], ['找家人', 27.4], ['尋求專業協助', 6.8]] },
         { q: '目前最需要哪一種支持？', rows: [['情緒陪伴／傾聽', 46.6, true], ['人際／感情支持', 37.0], ['課業／學習', 32.2], ['認識朋友／互助', 24.3]] },
@@ -66,8 +66,8 @@ export const works: Record<string, Work> = {
   },
   ais3: {
     title: '待查清單系統', group: '競賽經驗', tag: '「這組隊名有8個字」團隊', headline: '清冊沒列到的設備，從採購紀錄找出來',
-    event: '2026 AIS3 資安專題黑客松', homeFacts: [['決賽', '', '入選決賽隊伍']],
-    facts: [['決賽', '', '2026 AIS3 資安專題黑客松']],
+    event: '2026 AIS3 資安專題黑客松', homeFacts: [['入選決賽', '', '共 11 隊']],
+    facts: [['入選決賽', '', '2026 AIS3 資安專題黑客松']],
     cover: '/img/cover-ais3.jpg', coverAlt: '影片封面：清冊沒列到的設備，採購紀錄找得到；公開採購紀錄轉成機關待查清單',
     noCover: true,
     overview: [
@@ -116,6 +116,7 @@ export const works: Record<string, Work> = {
 
 // 首頁左欄的經歷與學歷
 export const about = {
+  linkedin: 'https://www.linkedin.com/in/aden-yang-8539453a8',
   jobs: [
     { time: '2026.3 – 至今', org: 'XREX 鏈科', role: 'Operation Intern' },
     { time: '2026.8 – 至今', org: '敦煌書局', role: '校園大使' },

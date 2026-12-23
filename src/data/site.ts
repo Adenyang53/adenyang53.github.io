@@ -80,7 +80,7 @@ export const works: Record<string, Work> = {
       { type: 'video', src: '/video/ais3.mp4', poster: '/img/cover-ais3.jpg', caption: '初賽展示影片，5 分鐘（旁白使用 AI 語音）' },
       { type: 'image', src: '/img/ais3-cve.jpg', alt: '長條圖：新增漏洞編號從 2022 年 14,458 個增加到 2026 年（至 10/31）46,727 個，3.2 倍', caption: '新增漏洞越來越多：2026 年是 2022 年的 3.2 倍' },
       { type: 'image', src: '/img/ais3-names.jpg', alt: '已決標 52,446 件標案中，從案名看得出產品的只有 1,626 件，3.1%', caption: '公開資料的限制：從案名看得出產品的標案只有 3.1%' },
-      { type: 'image', src: '/img/ais3-cards.jpg', alt: '名額吃緊的 15 個機關共 6 張國內漏洞待查卡；只看國際訊號會刷掉 4 張，國內外分開排 6 張全部保住', caption: '初步結果：國內外漏洞分開排序，6 張國內待查卡全部保住' },
+      { type: 'image', src: '/img/ais3-cards.jpg', alt: '15 個名額不夠用的機關，共有 6 張國內漏洞待查卡。國內外混在一起、只用國際訊號排，會有 4 張被擠出清單；國內外分開排，6 張都留在清單上', caption: '國內漏洞另外排、保留名額：15 個名額不夠用的機關裡，6 張國內待查卡都沒有被國際漏洞擠掉' },
     ],
   },
   logitech: {

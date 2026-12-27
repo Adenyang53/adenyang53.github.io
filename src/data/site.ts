@@ -102,7 +102,7 @@ export const works: Record<string, Work> = {
   mytb: {
     title: 'MyTB 購書專案', group: '敦煌校園大使', headline: '把繁瑣的購書流程，拆成照著做的圖卡',
     facts: [['1,489', '次', 'IG 瀏覽'], ['28', '個', '按讚']],
-    cover: '/img/cover-mytb-post.jpg', coverAlt: '三張 MyTB 購書圖卡並排',
+    cover: '/img/cover-mytb-full.jpg', coverAlt: '兩張 MyTB 購書圖卡：楊禮瑄手拿課本的封面，和購書步驟說明',
     overview: [
       ['我的角色', '敦煌校園大使，負責圖卡製作和貼文文案。'],
       ['問題', '優惠碼要先換成紅利金才能折抵，第一次買的人容易卡住。'],

@@ -35,7 +35,7 @@ export const works: Record<string, Work> = {
       ['製作方式', '團隊依問卷結果規劃功能與使用流程，再使用 Claude 協助建立平台。'],
       ['成果', '從 131 組中入選 15 強決賽，並做出可以操作的展示版網站。'],
     ],
-    links: [{ href: 'https://youth.gov.taipei/announcement/latest-announcement/2101c71e-df0a-450c-87b2-93342e4734ee', label: '青年局公告：決賽入圍名單' }, { href: 'https://mindwork-wine.vercel.app', label: '打開展示版網站' }],
+    links: [{ href: 'https://mindwork-wine.vercel.app', label: '打開展示版網站' }, { href: 'https://youth.gov.taipei/announcement/latest-announcement/2101c71e-df0a-450c-87b2-93342e4734ee', label: '青年局公告：決賽入圍名單' }],
     content: [
       { type: 'image', src: '/img/mindwork-team-photo.jpg', alt: 'MindWork 三人團隊在公共政策創意提案競賽背板前合照', caption: '決賽當天，MindWork 團隊合照' },
       { type: 'survey', title: '我們問了 292 位大學生', note: '《大學生生活與心理壓力調查》，292 份有效問卷、117 則開放式回饋。三題皆可複選，這裡節錄部分選項。結果只反映填答者，不代表所有大學生。', questions: [
@@ -130,4 +130,17 @@ export const about = {
     { time: '2026.9 入學', org: '國立臺灣科技大學', role: '資訊管理系' },
     { time: '2025.9 – 2026.6', org: '國立臺北大學', role: '經濟學系進修部' },
   ],
+};
+
+// 每件作品的顏色，取自封面：[按鈕, 滑過按鈕, 按鈕文字, 外框按鈕文字, 淺底色]
+const colors: Record<string, [string, string, string, string, string]> = {
+  mindwork: ['#1f7a55', '#175f42', '#fff', '#1f7a55', '#e4f3eb'],
+  trustai: ['#ffcf1f', '#f2bd00', '#1b1d1f', '#1b1d1f', '#fff5cc'],
+  ais3: ['#c9211e', '#a31815', '#fff', '#c9211e', '#fde9e7'],
+  logitech: ['#2c5d8c', '#21496f', '#fff', '#2c5d8c', '#e3edf6'],
+  mytb: ['#b24d12', '#8f3c0c', '#fff', '#b24d12', '#fcebdd'],
+};
+export const colorVars = (id: string) => {
+  const [go, dark, on, text, tint] = colors[id];
+  return `--go:${go};--go-dark:${dark};--on:${on};--go-text:${text};--tint:${tint}`;
 };

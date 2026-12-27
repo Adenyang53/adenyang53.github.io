@@ -44,7 +44,7 @@ const onHome = Astro.url.pathname === '/';
   @media (min-width: 1000px) {
     :root { --pad: 28px; }
     .split { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: 56px; align-items: start; max-width: var(--wide); margin: 0 auto; }
-    .side { position: sticky; top: 76px; max-height: calc(100vh - 76px); scrollbar-width: thin; overflow-y: auto; padding-bottom: 24px; }
+    .side { position: sticky; top: 76px; max-height: calc(100vh - 76px - 56px); scrollbar-width: thin; overflow-y: auto; padding-bottom: 24px; }
     .stream { padding-top: 24px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -58,6 +58,8 @@ const onHome = Astro.url.pathname === '/';
   /* 桌面版抬頭收進左欄上方，右邊整欄留給作品 */
   @media (min-width: 1000px) {
     header { position: fixed; top: 0; left: max(var(--pad), calc(50% - var(--wide) / 2)); width: var(--side); padding: 24px 0 12px; z-index: 2; }
+    /* 專案頁左欄比首頁寬，「全部作品」對齊左欄右邊 */
+    body:not(.home) header { width: calc(min(var(--wide), 100vw - var(--pad) * 2) - 580px - 64px); }
     header + main .side { padding-top: 0; }
   }
 </style>

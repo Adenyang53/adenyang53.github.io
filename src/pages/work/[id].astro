@@ -9,7 +9,7 @@ const w = works[id!];
 const ids = Object.keys(works);
 const next = ids[(ids.indexOf(id!) + 1) % ids.length];
 ---
-<Base title={w.title} description={w.headline}>
+<Base title={w.title} description={w.headline} image={w.cover}>
   <div class="split work" style={colorVars(id!)}>
     <div class="side">
       <p class="tag">{[w.group, w.title, w.tag].filter(Boolean).join('，')}</p>

@@ -1,7 +1,8 @@
 ---
 import { owner } from '../data/site';
-interface Props { title?: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title?: string; description: string; image?: string }
+// image：貼網址時的預覽圖，專案頁用自己的封面
+const { title, description, image = '/img/share.jpg' } = Astro.props;
 const full = title ? `${title}｜${owner.name}` : `${owner.name}｜作品集`;
 const onHome = Astro.url.pathname === '/';
 ---
@@ -13,6 +14,10 @@ const onHome = Astro.url.pathname === '/';
     <meta name="description" content={description} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
